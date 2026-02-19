@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expansão de Domínio: Fukuma Mizushi</title>
+    <style>
+        :root {
+            --blood-red: #8B0000;
+            --curse-orange: #ff4500;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            font-family: 'Georgia', serif;
+        }
+
+        #container {
+            position: relative;
+            width: 100vw; height: 100vh;
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://letsgeek.com.br/wp-content/uploads/2022/01/file-1024x576.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            transition: transform 0.5s ease-in;
+        }
+
+        /* Tremor */
+        .shake { animation: shake 0.1s infinite; }
+        @keyframes shake {
+            0% { transform: translate(2px, 2px); }
+            50% { transform: translate(-2px, -2px); }
+            100% { transform: translate(2px, -2px); }
+        }
+
+        /* Sukuna */
+        #sukuna {
+            position: absolute;
+            right: -100%; bottom: 0;
+            height: 90vh;
+            opacity: 0;
+            z-index: 5;
+            filter: drop-shadow(-20px 0 30px #000) brightness(0.6);
+            transition: all 1.5s ease-out;
+        }
+
+        .active-domain #sukuna { right: 0%; opacity: 1; }
+
+        /* Botão Inicial */
+        #invite-button {
+            padding: 20px 40px;
+            font-size: 24px;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: white;
+            background: var(--blood-red);
+            border: 3px solid white;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 0 20px var(--curse-orange);
+            transition: 0.3s;
+        }
+
+        /* Cortes */
+        .cut {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, #fff, var(--curse-orange), transparent);
+            height: 4px;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        @keyframes slash-anim {
+            0% { width: 0; opacity: 1; }
+            100% { width: 250%; opacity: 0; }
+        }
+
+        /* Efeito de Quebra da Tela */
+        .crack-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0);
+            z-index: 60;
+            pointer-events: none;
+            transition: background 1s ease;
+        }
+
+        .shatter {
+            background: #000 !important;
+            animation: shatter-effect 0.5s forwards;
+        }
+
+        /* Cartão de Convite */
+        #birthday-card {
+            position: absolute;
+            width: 320px;
+            padding: 30px;
+            background: #fff;
+            border: 10px double var(--blood-red);
+            color: #000;
+            text-align: center;
+            border-radius: 5px;
+            transform: scale(0) rotate(720deg);
+            opacity: 0;
+            z-index: 100;
+            box-shadow: 0 0 50px rgba(255,255,255,0.5);
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #birthday-card.show {
+            transform: scale(1) rotate(0deg);
+            opacity: 1;
+        }
+
+        #birthday-card h2 { color: var(--blood-red); margin-top: 0; }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="crack-effect" class="crack-overlay"></div>
+        <button id="invite-button">Expandir Domínio</button>
+        
+        <img id="sukuna" src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/8d40e9ca-1974-4a87-bbfa-165264db741b/dhl40pa-01422807-8ad9-401c-89eb-395f9e209f9f.png/v1/fill/w_1004,h_796/ryomen_sukuna__jujutsu_kaisen__render_by_soul151killer_dhl40pa-pre.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTAxNSIsInBhdGgiOiJcL2ZcLzhkNDBlOWNhLTE5NzQtNGE4Ny1iYmZhLTE2NTI2NGRiNzQxYlwvZGhsNDBwYS0wMTQyMjgwNy04YWQ5LTQwMWMtODllYi0zOTVmOWUyMDlmOWYucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.HUDo0n6G6SB-Ce9Mbb5nclql4C1sWKuTbVwMeIQb-PY" alt="Sukuna">
+
+        <div id="birthday-card">
+            <h2>EXPANSÃO DE ANIVERSÁRIO</h2>
+            <p>Você sobreviveu aos cortes!</p>
+            <hr>
+            <p><strong>DATA:</strong> 20 de Março</p>
+            <p><strong>LOCAL:</strong> Santuário Malévolo</p>
+            <p>Não falte, ou será fatiado!</p>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('invite-button');
+        const container = document.getElementById('container');
+        const crack = document.getElementById('crack-effect');
+        const card = document.getElementById('birthday-card');
+
+        btn.addEventListener('click', () => {
+            btn.style.display = 'none';
+            container.classList.add('active-domain', 'shake');
+
+            // 1. Inicia os cortes (Duração aumentada: 3 segundos de massacre)
+            createMassiveCuts();
+
+            // 2. Após 3.5 segundos, a tela "parte"
+            setTimeout(() => {
+                container.classList.remove('shake');
+                crack.classList.add('shatter'); // Tela fica preta (simulando quebra)
+                
+                // 3. O Convite aparece no meio do vazio
+                setTimeout(() => {
+                    card.classList.add('show');
+                }, 500);
+            }, 3500);
+        });
+
+        function createMassiveCuts() {
+            const totalCuts = 80; // Dobro de cortes para durar mais
+            
+            for (let i = 0; i < totalCuts; i++) {
+                setTimeout(() => {
+                    const cut = document.createElement('div');
+                    cut.className = 'cut';
+                    
+                    const top = Math.random() * 100;
+                    const left = Math.random() * 100;
+                    const rotation = Math.random() * 360;
+                    const speed = 0.1 + Math.random() * 0.2;
+                    
+                    cut.style.top = top + 'vh';
+                    cut.style.left = left + 'vw';
+                    cut.style.transform = `rotate(${rotation}deg)`;
+                    cut.style.animation = `slash-anim ${speed}s linear forwards`;
+                    
+                    container.appendChild(cut);
+                    
+                    // Remove do DOM
+                    setTimeout(() => cut.remove(), 300);
+                }, i * 40); // Espaçamento entre cortes
+            }
+        }
+    </script>
+</body>
+</html>
